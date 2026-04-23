@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menu Page</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+       body {
+           margin: 0;
+           background: url('/images/menu.png') no-repeat center /cover;
+           font-family: 'Sarabun', sans-serif;
+           height: 100vh;
+           overflow: hidden;
+       }
+
+       /* Layer พื้นหลัง */
+       .overlay {
+           /*  background: linear-gradient(rgba(0,0,120,0.6), rgba(0,0,120,0.6)); มันทำให้พื้นหลังเข็มขึ้น */
+           height: 100vh; /*ความสูงของกรอบสีน้ำเงิน*/
+           display: flex; /*ช่วยจัดข้อความเเละรูปให้อยู่กึ่งกลาง*/
+           flex-direction: column;
+           justify-content: center; /*จะคุมการขยับ ขึ้น-ลง*/
+           align-items: center; /*คุมการขยับ ซ้าย-ขวา*/
+       }
+
+       .title {
+           margin-bottom: 30px;
+           font-size: 30px;
+           color: white;
+           font-weight: bold;
+           text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+       }
+
+       /* Grid 2x2 */
+       .menu {
+           display: grid;
+           grid-template-columns: repeat(2, 260px); /* ขยายความกว้าง grid นิดนึง */
+           gap: 25px;
+       }
+
+       /* สไตล์ปุ่ม */
+       .btn {
+           background-color: #1e3a8a;
+           color: white;
+           text-decoration: none;
+           border-radius: 25px; /*มีความโค้งมน*/
+           width: 260px;
+           height: 200px;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           justify-content: flex-end; /* ดันเนื้อหาลงล่างเพื่อให้รูปขยายได้เต็มที่จากข้างบน */
+           box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+           transition: all 0.3s ease;
+           overflow: hidden;
+           box-sizing: border-box;
+           padding-bottom: 15px; /* เว้นระยะให้ตัวหนังสือด้านล่าง */
+           position: relative;
+       }
+
+       .btn:hover {
+           background-color: #2563eb;
+           transform: translateY(-8px); /*ปุ่มขยับขึ้นเล็กน้อย*/
+       }
+
+       /* ส่วนจัดการรูปภาพให้ใหญ่สะใจ */
+       .icon {
+           /* ขยายขนาดพื้นฐาน */
+           width: 280px;
+           height: 180px;
+
+           /* ให้ไอคอนดูใหญ่ */
+           transform: scale(2);
+
+           margin-bottom: -30px; /* ใช้ค่าติดลบ เพื่อดึงตัวหนังสือข้างล่างให้ขึ้นมาใกล้รูป */
+       }
+
+       /* สไตล์ตัวหนังสือ */
+       .btn span {
+           font-size: 22px;
+           font-weight: bold;
+           text-shadow: 1px 1px 5px rgba(0,0,0,0.8); /* เพิ่มเงาให้ตัวหนังสืออ่านง่ายขึ้น */
+       }
+
+    </style>
+</head>
+
+<body>
+<div class="overlay">
+    <div class="title">หน้าหลัก</div>
+    <div class="menu">
+        <a href="/calendar" class="btn">
+            <img src="/images/calendar.png" class="icon">
+            <span>ตารางกิจกรรม</span>
+        </a>
+        <a href="/activity" class="btn">
+            <img src="/images/activity.png" class="icon">
+            <span>หากิจกรรม</span>
+        </a>
+        <a href="/register" class="btn">
+            <img src="/images/register.png" class="icon">
+            <span>ลงทะเบียน</span>
+        </a>
+        <a href="/all-reviews" class="btn">
+            <img src="/images/review.png" class="icon">
+            <span>รีวิวกิจกรรม</span>
+        </a>
+    </div>
+</div>
+</body>
+</html>

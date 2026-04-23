@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>รีวิวจากผู้เข้าร่วม - UTCC Moment</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+         body {
+             font-family: 'Sarabun', sans-serif;
+             background: #f4f6fb;
+             margin: 0;
+             padding: 40px 20px;
+             color: #333;
+             display: flex;
+             flex-direction: column;
+             align-items: center;
+             min-height: 100vh;
+         }
+
+         .container {
+             width: 100%;
+             max-width: 800px;
+             text-align: center;
+         }
+
+         h1 {
+             color: #333;
+             margin-bottom: 30px;
+             font-weight: 700;
+             font-size: 32px;
+         }
+
+         /* ✅ สไตล์ Card รีวิว */
+         .review-card {
+             background: white;
+             padding: 20px;
+             border-radius: 15px;
+             margin-bottom: 15px;
+             text-align: left;
+             box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+         }
+
+         /* ✅ สไตล์หัวข้อ [ชื่อกิจกรรม] และ รหัสนักศึกษา */
+         .review-header {
+             font-weight: 700;
+             font-size: 18px;
+             margin-bottom: 5px;
+         }
+
+         .activity-name {
+             color: #333; /* สีเข้มสำหรับชื่อกิจกรรม */
+             margin-right: 8px;
+         }
+
+         .student-id {
+             color: #4135D0; /* สีน้ำเงินเดิมสำหรับรหัสนักศึกษา */
+         }
+
+         .no-data {
+             font-size: 20px;
+             color: #999;
+             margin: 50px 0;
+         }
+
+         .button-group {
+             display: flex;
+             justify-content: center;
+             gap: 20px;
+             width: 100%;
+             margin-top: 30px;
+             margin-bottom: 50px;
+         }
+
+         .btn {
+             display: inline-block;
+             text-align: center;
+             padding: 14px 35px;
+             background: linear-gradient(90deg, #4135D0, #5a4ff3);
+             color: white;
+             border-radius: 50px;
+             text-decoration: none;
+             font-size: 16px;
+             font-weight: 700;
+             transition: 0.3s;
+             border: none;
+             cursor: pointer;
+             box-shadow: 0 4px 15px rgba(65, 53, 208, 0.3);
+             white-space: nowrap;
+         }
+
+         .btn:hover {
+             transform: translateY(-3px);
+             box-shadow: 0 8px 20px rgba(65, 53, 208, 0.4);
+             filter: brightness(1.1);
+         }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>รีวิวจากผู้เข้าร่วม</h1>
+
+    <div th:each="r : ${reviews}" class="review-card">
+        <div class="review-header">
+            <span class="activity-name" th:text="'[' + ${r.activityName} + ']'"></span>
+            <span class="student-id" th:text="'👤 ' + ${r.studentId}"></span>
+        </div>
+
+        <div style="color: #ffb400; margin: 5px 0;" th:text="'⭐ ' + ${r.rating} + ' / 5'"></div>
+        <div th:text="${r.comment}"></div>
+    </div>
+
+    <div th:if="${reviews == null or #lists.isEmpty(reviews)}" class="no-data">
+        <p>ยังไม่มีข้อมูลรีวิวในระบบ</p>
+    </div>
+
+    <div class="button-group">
+        <a th:href="@{/review(activityName=${activityName})}" class="btn">
+            เขียนรีวิวของคุณ
+        </a>
+
+        <a href="/menu" class="btn">
+            กลับไปหน้าเมนู
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

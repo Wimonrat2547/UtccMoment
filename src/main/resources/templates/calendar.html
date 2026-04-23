@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar Page</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        /* ปรับพื้นฐานให้ทุกอย่างคำนวณขนาดรวม padding */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Sarabun', sans-serif;
+            background: url('/images/menu.png') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;   /*อนุญาตให้เลื่อนลงได้ถ้าข้อมูลเยอะ */
+        }
+
+        .overlay {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            box-sizing: border-box;
+
+        }
+
+        .back-btn {
+            position: fixed;;
+            top: 30px;
+            left: 40px;
+            color: white;
+            font-size: 40px;
+            text-decoration: none;
+            transition: 0.3s;
+            z-index: 10
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        .title {
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .table-container {  /*กรอบขาวมน*/
+            width: 85%;
+            max-width: 1100px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+
+        th { /*table header*/
+            background-color: #1e3a8a;
+            color: white;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        td { /*table data*/
+            height: 55px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+            color: #334155;
+            vertical-align: middle;
+            text-align: center;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        /* กำหนดสีแถวรวม (ข้อความน้ำเงิน พื้นหลังใส) */
+        .total-row {
+            background-color: transparent;
+            font-weight: bold;
+        }
+
+        .total-text {
+            text-align: right;
+            padding-left: 30px;
+            color: #1e3a8a;
+        }
+        /*  กำหนดสีตัวเลขผลรวม น้ำเงินตัวหนา */
+        /* วางไว้ล่างสุดเพื่อให้ชนะทุกกฎ */
+        #total-val {
+            color: #1e3a8a ;
+            font-weight: bold;
+        }
+        tr:hover td {
+            background-color: #f8fafc;  /* เปลี่ยนสีแถวเมื่อเอาเมาส์ไปชี้ */
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <a th:href="@{/menu}" class="back-btn">❮</a>
+    <div class="title">ตารางกิจกรรม</div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>วันที่</th>
+                <th>ชื่อกิจกรรม</th>
+                <th>สถานที่</th>
+                <th>เวลา</th>
+                <th>ชั่วโมง</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <tr th:each="act : ${users}" th:if="${act.activityName != null && act.activityName != ''}">
+
+                <td th:text="${act.activityDate}">วันที่</td>
+
+                <td th:text="${act.activityName}">ชื่อกิจกรรม</td>
+
+                <td th:text="${act.activityLocation}">สถานที่</td>
+
+                <td>09.00 น.</td>
+                <td class="hour-data" th:text="${act.activityTime}">0</td>
+            </tr>
+
+            <tr class="total-row">
+                <td colspan="4" class="total-text">รวมเวลากิจกรรมทั้งหมด</td>
+                <td id="total-val" class="total-val">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function calculateTotal() {
+        let total = 0;
+        // ดึงตัวเลขจากทุกช่องที่มีคลาส hour-data
+        const hourCells = document.querySelectorAll('.hour-data');
+
+        hourCells.forEach(cell => {
+            const val = parseFloat(cell.innerText);
+            if (!isNaN(val)) {
+                total += val;
+            }
+        });
+
+        // เอาผลรวมไปใส่ในช่องที่มี id total-val
+        document.getElementById('total-val').innerText = total;
+    }
+
+    // สั่งให้ทำงานทันทีเมื่อโหลดหน้า
+    window.onload = calculateTotal;
+</script>
+
+</body>
+</html>

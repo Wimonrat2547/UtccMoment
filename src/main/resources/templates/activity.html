@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity Page</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Sarabun', sans-serif;
+            background: url('/images/menu.png') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;   /*อนุญาตให้เลื่อนลงได้ถ้าข้อมูลเยอะ */
+        }
+
+         .overlay {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+
+
+        }
+
+        .back-btn {
+            position: fixed;;
+            top: 30px;
+            left: 40px;
+            color: white;
+            font-size: 40px;
+            text-decoration: none;
+            transition: 0.3s;
+            z-index: 10
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        .title {
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .table-container {  /*กรอบขาวมน*/
+            width: 85%;
+            max-width: 1100px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout:  auto;
+        }
+
+        th { /*table header*/
+            background-color: #1e3a8a;
+            color: white;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        td { /*table data*/
+            height: 55px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+            color: #334155;
+            vertical-align: middle;
+            text-align: center;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+        .event-link {
+        text-decoration: none;
+        color: #1e3a8a;
+        font-weight: bold;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+    .event-link:hover {
+        color: #2563eb;
+        transform: scale(1.05);
+    }
+
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <a href="/menu" class="back-btn">❮</a>
+
+    <div class="title">ค้นหากิจกรรม</div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>วันที่</th>
+                <th>ชื่อกิจกรรม</th>
+                <th>สถานที่</th>
+                <th>เวลา</th>
+                <th>ชั่วโมง</th>
+                <th>รีวิว</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'ปลูกป่าชายเลน')}">
+                <td>20/02/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='ปลูกป่าชายเลน',
+                    activityTime=5, activityDate='20/02/69',
+                    activityLocation='สมุทรสงคราม')}"
+                    class="event-link">ปลูกป่าชายเลน</a>
+                </td>
+                <td>ศูนย์อนุรักษ์ป่าชายเลนคลองโคน สมุทรสงคราม</td>
+                <td>08.30 - 18.00 น.</td>
+                <td>5</td>
+
+                <td><a th:href="@{/reviews(activityName='ปลูกป่าชายเลน')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'ชมรมคนชอบร้องเพลง')}">
+                <td>05/03/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='ชมรมคนชอบร้องเพลง',
+                    activityTime=2, activityDate='05/03/69',
+                    activityLocation='อาคาร 3 หน้ากระจก')}"
+                    class="event-link">ชมรมคนชอบร้องเพลง</a>
+                </td>
+                <td>อาคาร 3 หน้ากระจก</td>
+                <td>09.00 - 15.00 น.</td>
+                <td>2</td>
+                <td><a th:href="@{/reviews(activityName='ชมรมคนชอบร้องเพลง')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'ชมรมโยคะ')}">
+                <td>10/03/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='ชมรมโยคะ',
+                    activityTime=2, activityDate='10/03/69',
+                    activityLocation='อาคาร 20 ชั้น 16')}"
+                    class="event-link">ชมรมโยคะ</a>
+                </td>
+                <td>ห้องกิจกรรม อาคาร 20 ชั้น 16 </td>
+                <td>16.00 - 17.00 น.</td>
+                <td>2</td>
+                <td><a th:href="@{/reviews(activityName='ชมรมโยคะ')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'ชมรมบอร์ดเกม')}">
+                <td>13/03/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='ชมรมบอร์ดเกม',
+                    activityTime=2, activityDate='13/03/69',
+                    activityLocation='อาคาร 24 ชั้น 5')}"
+                    class="event-link">ชมรมบอร์ดเกม</a>
+                </td>
+                <td>อาคาร 24 ชั้น 5 </td>
+                <td>08.30 - 16.30 น.</td>
+                <td>2</td>
+                <td><a th:href="@{/reviews(activityName='ชมรมบอร์ดเกม')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'ชมรม Art & Craft กิจกรรมเพ้นท์')}">
+                <td>14/03/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='ชมรม Art & Craft กิจกรรมเพ้นท์',
+                     activityTime=3, activityDate='14/03/69',
+                     activityLocation='อาคาร 10')}"
+                     class="event-link">ชมรม Art & Craft กิจกรรมเพ้นท์</a>
+                </td>
+                <td>อาคาร 10 </td>
+                <td>09.00 - 16.30 น.</td>
+                <td>3</td>
+                <td><a th:href="@{/reviews(activityName='ชมรม Art & Craft กิจกรรมเพ้นท์')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'ชมรม Cosplay')}">
+                <td>26/03/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='ชมรม Cosplay',
+                     activityTime=3, activityDate='26/03/69',
+                     activityLocation='อาคาร 15 หอประชุม')}"
+                     class="event-link">ชมรม Cosplay</a>
+                </td>
+                <td>อาคาร 15 หอประชุม</td>
+                <td>10.00 - 17.30 น.</td>
+                <td>3</td>
+                <td><a th:href="@{/reviews(activityName='ชมรม Cosplay')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'ชมรมสอนเเต่งหน้า')}">
+                <td>28/03/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='ชมรมสอนเเต่งหน้า',
+                     activityTime=3, activityDate='28/03/69',
+                     activityLocation='อาคาร 10 ชั้น 1')}"
+                     class="event-link">ชมรมสอนเเต่งหน้า</a>
+                </td>
+                <td>อาคาร 10 ชั้น 1</td>
+                <td>10.00 - 17.30 น.</td>
+                <td>3</td>
+                <td><a th:href="@{/reviews(activityName='ชมรมสอนเเต่งหน้า')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames, 'บริจาคโลหิต')}">
+                <td>1/04/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='บริจาคโลหิต',
+                     activityTime=3, activityDate='28/03/69',
+                     activityLocation='อาคาร 10 ชั้น 1')}"
+                     class="event-link">บริจาคโลหิต</a>
+
+                </td>
+                <td>IDE Learning Space</td>
+                <td>09.00 - 15.00 น.</td>
+                <td>9</td>
+                <td><a th:href="@{/reviews(activityName='บริจาคโลหิต')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+
+            <tr th:unless="${#lists.contains(registeredNames,'เปิดโลกกิจกรรม A Whole New World')}">
+                <td>1/04/69</td>
+                <td>
+                    <a th:href="@{/register(activityName='เปิดโลกกิจกรรม A Whole New World',
+                     activityTime=3, activityDate='28/03/69',
+                     activityLocation='อาคาร 15 หอประชุม')}"
+                       class="event-link">เปิดโลกกิจกรรม A Whole New World</a>
+                </td>
+                <td>อาคาร 15 หอประชุม</td>
+                <td>09.30 - 14.00 น.</td>
+                <td>3</td>
+                <td><a th:href="@{/reviews(activityName='เปิดโลกกิจกรรม A Whole New World')}"
+                       class="event-link" style="color: #4135D0;">🔍 ดูรีวิว</a></td>
+            </tr>
+            </tbody>
+
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

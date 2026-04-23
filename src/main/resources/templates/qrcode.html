@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code</title>
+
+    <style>
+        /* ✅ เพิ่มบรรทัดนี้ */
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            text-align: center;
+            background: #f5f5f5;
+            margin: 0;
+            padding-top: 100px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+        img {
+            width: 250px;
+        }
+
+        /* 🔥 ปุ่มย้อนกลับ (ซ้ายบน) */
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            color: #333;
+            font-size: 42px;
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        /* 🔥 ปุ่มกลับเมนู (ล่างกลาง) */
+        .menu-btn {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            background: #1e3a8a;
+            color: white;
+            padding: 15px 50px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<h2>สแกนเพื่อเข้ากลุ่มกิจกรรม</h2>
+
+<!-- 🔥 QR Code -->
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://line.me/ti/g/yourgroup">
+
+<!-- 🔥 ปุ่มกลับเมนู -->
+<a href="/menu" class="menu-btn">กลับไปหน้าเมนู</a>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ลงทะเบียน - UTCC Moment</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ✅ 1. นำเข้า Font Sarabun */
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* ✅ 2. เปลี่ยน Font หลักเป็น Sarabun */
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 🔥 พื้นหลัง */
+            background:
+                linear-gradient(rgba(0,102,255,0.4), rgba(0,102,255,0.4)),
+                url('/images/utcc-background.png') no-repeat center center;
+            background-size: cover;
+        }
+
+        .register-box {
+            width: 400px;
+            padding: 35px 30px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #f1f1f1;
+            border-radius: 50px;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+        }
+
+        .input-group i {
+            color: #888;
+            margin-right: 10px;
+        }
+
+        .input-group input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .dropdown-group {
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: #f1f1f1;
+            border-radius: 50px;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+        }
+
+        .dropdown-group i {
+            margin-right: 10px;
+            color: #888;
+        }
+
+        .dropdown-group select {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            appearance: none;
+            cursor: pointer;
+            color: #444;
+            font-size: 16px;
+        }
+
+        .dropdown-group::after {
+            content: "⌄";
+            position: absolute;
+            right: 20px;
+            color: #666;
+        }
+
+        .activity-box {
+            background: #e6e8f0;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            margin: 10px 0 15px 0;
+        }
+
+        .activity-box p {
+            color: #3f3bd9;
+            font-weight: 400;
+            margin: 5px 0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #3f3bd9, #4b2fd1);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .back-btn {
+           position: absolute;
+           top: 30px;
+           left: 30px;
+           font-size: 40px;
+           color: white;
+           text-decoration: none;
+           transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+    </style>
+</head>
+
+<body>
+<a href="/menu" class="back-btn">❮</a>
+<div class="register-box">
+    <h2>ลงทะเบียน</h2>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+        <div class="input-group">
+            <i class="fa fa-user"></i>
+            <input type="text" th:field="*{name}" placeholder="ชื่อ-นามสกุล" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-id-card"></i>
+            <input type="text" th:field="*{studentId}" placeholder="รหัสนักศึกษา" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fa fa-lock"></i>
+            <input type="password" th:field="*{password}" placeholder="รหัสผ่าน" required>
+        </div>
+
+        <div class="dropdown-group">
+            <i class="fa fa-book"></i>
+            <select th:field="*{faculty}" required>
+                <option value="" hidden>คณะ</option>
+                <option value="คณะบริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+                <option value="คณะบัญชี">คณะบัญชี</option>
+                <option value="คณะเศรษฐศาสตร์">คณะเศรษฐศาสตร์</option>
+                <option value="คณะมนุษยศาสตร์">คณะมนุษยศาสตร์</option>
+                <option value="คณะวิทยาศาสตร์และเทคโนโลยี">คณะวิทยาศาสตร์และเทคโนโลยี</option>
+                <option value="คณะนิเทศศาสตร์">คณะนิเทศศาสตร์</option>
+                <option value="คณะวิศวกรรมศาสตร์">คณะวิศวกรรมศาสตร์</option>
+                <option value="คณะนิติศาสตร์">คณะนิติศาสตร์</option>
+                <option value="คณะการท่องเที่ยวและอุตสาหกรรมบริการ">คณะการท่องเที่ยวและอุตสาหกรรมบริการ</option>
+                <option value="คณะการศึกษาปฐมวัย">คณะการศึกษาปฐมวัย</option>
+                <option value="คณะดิจิทัลอาร์ตและดีไซน์">คณะดิจิทัลอาร์ตและดีไซน์</option>
+                <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+                <option value="คณะวิทยพัฒน์">คณะวิทยพัฒน์</option>
+                <option value="คณะการสร้างเจ้าของธุรกิจสร้างสรรค์">คณะการสร้างเจ้าของธุรกิจสร้างสรรค์</option>
+                <option value="วิทยาลัยการศึกษาต่อเนื่อง">วิทยาลัยการศึกษาต่อเนื่อง</option>
+            </select>
+        </div>
+
+        <div class="dropdown-group">
+            <i class="fa fa-graduation-cap"></i>
+            <select th:field="*{year}" required>
+                <option value="" hidden>ชั้นปี</option>
+                <option value="ปี 1">ปี 1</option>
+                <option value="ปี 2">ปี 2</option>
+                <option value="ปี 3">ปี 3</option>
+                <option value="ปี 4">ปี 4</option>
+            </select>
+        </div>
+
+        <div class="activity-box">
+            <p th:text="'กิจกรรมที่เลือก: ' + *{activityName}"></p>
+            <p th:text="'เวลา: ' + *{activityTime}"></p>
+        </div>
+
+        <input type="hidden" th:field="*{activityName}">
+        <input type="hidden" th:field="*{activityTime}">
+        <input type="hidden" th:field="*{activityDate}">
+        <input type="hidden" th:field="*{activityLocation}">
+
+        <button class="btn" type="submit">ยืนยันการลงทะเบียน</button>
+
+    </form>
+</div>
+
+</body>
+</html>

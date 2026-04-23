@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Review - UTCC Moment</title>
+
+    <style>
+        /* ✅ 1. นำเข้า Font Sarabun */
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+       body {
+           background-image: url('/images/Background2.png');
+           background-size: cover;
+           background-position: center;
+           background-attachment: fixed;
+           margin: 0;
+           display: flex;
+           justify-content: center;
+           align-items: flex-start;
+           height: 100vh;
+           /* ✅ 2. เปลี่ยน Font เป็น Sarabun */
+           font-family: 'Sarabun', sans-serif;
+            padding-top: 120px;
+       }
+       .box {
+           margin-top: 60px;
+           background: rgba(255, 255, 255, 0.85);
+           backdrop-filter: blur(10px);
+           padding: 40px;
+           border-radius: 30px;
+           width: 400px;
+           text-align: center;
+           box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+       }
+       input[type="text"], textarea {
+           width: 100%;
+           padding: 12px 20px;
+           border-radius: 25px;
+           border: none;
+           background: white;
+           box-sizing: border-box;
+           font-size: 14px;
+           outline: none;
+           margin-top: 15px;
+           box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+           font-family: 'Sarabun', sans-serif;
+       }
+       textarea {
+           height: 100px;
+           resize: none;
+           border-radius: 15px;
+       }
+       .stars {
+           display: flex;
+           justify-content: center;
+           flex-direction: row-reverse;
+           margin: 10px 0 15px;
+       }
+       .stars input { display: none; }
+       .stars label { font-size: 40px; color: #ccc; cursor: pointer; transition: 0.2s; }
+       .stars label:hover, .stars label:hover ~ label { color: #FFD700; }
+       .stars input:checked ~ label { color: #FFD700; }
+
+       .btn-group {
+           display: flex;
+           gap: 10px;
+           margin-top: 20px;
+       }
+       button {
+           flex: 1;
+           padding: 12px;
+           border-radius: 25px;
+           border: none;
+           cursor: pointer;
+           font-size: 16px;
+           font-weight: 700;
+           transition: 0.3s;
+           font-family: 'Sarabun', sans-serif;
+       }
+       .submit-btn {
+           background: #4A46FF;
+           color: white;
+       }
+       .submit-btn:hover {
+           background: #3b37d1;
+           transform: scale(1.05);
+       }
+       .cancel-btn {
+           background: #eee;
+           color: #666;
+       }
+       .cancel-btn:hover {
+           background: #ddd;
+       }
+        .back-btn {
+           position: absolute;
+           top: 30px;
+           left: 30px;
+           font-size: 42px;
+           color: white;
+           text-decoration: none;
+           z-index: 1000;
+           transition: 0.3s;
+       }
+       .back-btn:hover { transform: translateX(-5px); }
+
+         .title {
+           position: absolute;
+           top: 90px;
+           width: 100%;
+           text-align: center;
+           color: white;
+           font-size: 30px;
+           font-weight: 600;
+           z-index: 1000;
+       }
+    </style>
+</head>
+<body>
+
+<a th:href="@{/reviews(activityName=${activityName})}" class="back-btn">❮</a>
+<h2 class="title">รีวิวกิจกรรม</h2>
+
+<div class="box">
+    <!-- form สำหรับส่งข้อมูล th:action = ส่งไปที่ /review -->
+    <form th:action="@{/review}" method="post">
+        <!-- ใช้เก็บชื่อกิจกรรม th:value = รับค่าจาก Controller-->
+        <input type="hidden" name="activityName" th:value="${activityName}">
+
+        <h2 style="font-weight: 700; color: #333; margin-bottom: 5px;">ให้คะแนน</h2>
+
+        <div class="stars">
+            <input type="radio" name="rating" value="5" id="star5" required><label for="star5">★</label>
+            <input type="radio" name="rating" value="4" id="star4"><label for="star4">★</label>
+            <input type="radio" name="rating" value="3" id="star3"><label for="star3">★</label>
+            <input type="radio" name="rating" value="2" id="star2"><label for="star2">★</label>
+            <input type="radio" name="rating" value="1" id="star1"><label for="star1">★</label>
+        </div>
+
+        <input type="text" name="studentId" placeholder="รหัสนักศึกษา" required>
+        <textarea name="comment" placeholder="เขียนรีวิวความประทับใจของคุณ..."></textarea>
+
+        <div class="btn-group">
+            <button type="submit" class="submit-btn">ส่งรีวิว</button>
+
+            <button type="button" class="cancel-btn"
+                    th:onclick="|location.href='@{/reviews(activityName=${activityName})}'|">ยกเลิก
+            </button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
